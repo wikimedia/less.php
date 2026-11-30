@@ -347,6 +347,8 @@ CSS;
 			}
 			// Use the PSR-0 naming rule to get the class name from the path.
 			$relPath = substr( $file->getPathname(), strlen( $libDir ) + 1, -4 );
+			// Normalize path for windows
+			$relPath = strtr( $relPath, '\\', '/' );
 			$class = str_replace( '/', '_', $relPath );
 			if ( is_subclass_of( $class, Less_Tree::class )
 				&& !( new ReflectionClass( $class ) )->isAbstract()
