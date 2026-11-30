@@ -786,7 +786,7 @@ class Less_Parser {
 				Less_Version::cache_version,
 				self::$options['cache_method'],
 			];
-			return self::$options['cache_dir'] . Less_Cache::$prefix . base_convert( sha1( json_encode( $parts ) ), 16, 36 ) . '.lesscache';
+			return self::$options['cache_dir'] . Less_Cache::$prefix . sha1( json_encode( $parts ) ) . '.lesscache';
 		}
 	}
 
